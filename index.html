@@ -129,7 +129,7 @@
   h1 { font-weight: 640; font-size: 84px; line-height: 0.98; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
   .lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); margin: 0 0 24px; text-wrap: pretty; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  .cta a.quiet { font-weight: 600; font-size: 15px; }
+  .cta a.quiet { font-weight: 600; font-size: 15px; display: inline-block; padding: 8px 0; }
   .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
 
   /* The pad sheet: the one paper object */
@@ -225,6 +225,7 @@
 
   footer { margin-top: 128px; border-top: 1px solid var(--rule); padding: 24px 0 44px; font-size: 14px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  footer .wrap a { display: inline-block; padding: 7px 0; }
 
   @media (prefers-reduced-motion: no-preference) {
     .err ellipse { animation: draw .9s cubic-bezier(.2, .7, .2, 1) .5s both; }
@@ -270,13 +271,13 @@
     .topics li > span:last-child { font-size: 13px; }
     .meter i { width: 12px; }
     .cal { grid-template-columns: 40px repeat(5, minmax(0, 1fr)); }
-    .cal > * { padding: 6px 5px; font-size: 11.5px; min-height: 52px; }
+    .cal > * { padding: 6px 4px; font-size: 12px; min-height: 52px; }
     .cal .rev::before { display: block; margin: 0 0 4px; }
     .chart { grid-template-columns: 116px minmax(0, 1fr); }
     .levels span { display: none; }
     .levels li { padding-top: 0; display: flex; align-items: center; }
     .levels b { font-size: 13.5px; }
-    .xaxis span { font-size: 11px; }
+    .xaxis span { font-size: 12px; }
     .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; padding: 20px 4px; }
     .price-row.rec { padding: 20px 14px; margin: 0 -10px; }
     .price-row p { grid-column: 1 / -1; }
@@ -302,9 +303,9 @@
 <main id="main" class="wrap">
   <section class="open" aria-labelledby="title">
     <div class="open-head">
-      <h1 id="title">The AI tutor that makes you try first.</h1>
+      <h1 id="title">Upload your syllabus. Get a tutor that makes you try first.</h1>
       <div>
-        <p class="lede">Retained works on your college STEM courses. It keeps the answer key locked until you attempt the problem, and SymPy, a symbolic math engine, grades what you write.</p>
+        <p class="lede">Add your syllabus, notes and course files. Retained builds a course for you and tutors you through it. The answer key stays locked until you attempt the problem, and SymPy, a symbolic math engine, grades what you write.</p>
         <div class="cta">
           <a class="btn primary" data-plan="founding" href="https://buy.stripe.com/test_bJe14p99Jciz8MX1Ooe7m00">Get early access</a>
           <a class="quiet" href="#plans">See plans</a>
@@ -351,7 +352,7 @@
     <div>
       <h2 id="plan-title">Your syllabus becomes the plan</h2>
       <div class="prose">
-        <p>Import your syllabus and notes. Retained builds the topic list and your exam calendar, then plans each session around what's due next.</p>
+        <p>Upload your syllabus, lecture notes and slides. Retained pulls out the topics, your exam calendar and practice questions, then plans each session around what's due next.</p>
         <p>Your progress carries over from one session to the next. Starting mid-semester works too: pick the unit you're on.</p>
       </div>
     </div>
@@ -424,7 +425,7 @@
       <div class="price-row">
         <h3>Semester Pass<span>One payment per term</span></h3>
         <div class="price num">$24<small>/term</small></div>
-        <p>A 4-month term with up to 30 courses and no weekly turn cap.</p>
+        <p>A 16-week term with up to 30 courses and no weekly turn cap.</p>
         <a class="btn" data-plan="semester" href="https://buy.stripe.com/test_9B67sN4TtdmD1kv3Wwe7m02">Get the pass</a>
       </div>
       <div class="price-row">
