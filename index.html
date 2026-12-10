@@ -7,18 +7,18 @@
 <meta name="theme-color" content="#ece7e1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#23201d" media="(prefers-color-scheme: dark)">
 <title>Retained: the AI tutor that makes you try first</title>
-<meta name="description" content="Retained is an AI tutor for college STEM courses. It keeps the answer locked until you attempt the problem, grades your work with a symbolic math engine, and tracks each topic up to retained.">
+<meta name="description" content="Retained is an AI tutor for college STEM courses. It keeps the answer key locked until you attempt the problem, grades your work with SymPy, and tracks each topic up to retained.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap">
 <style>
-  /* Matches the Retained app: its "Warm Tactile Stone" theme (tactile_theme.css) in light and
-     its Espresso theme in dark. The palette is the product's own, so it stays.
-     avoid-ai-design-ignore: SD9 (brand palette from the app, not a default)
-     Fonts: Allo (SIL OFL 1.1, fonts/OFL.txt) and Roboto Mono, as in the app. */
+  /* See DESIGN.md. Retained's own ink, caramel, sage, Allo and icon, set on the paper
+     first-year engineers work on: the green engineering computation pad.
+     avoid-ai-design-ignore: L10 (the grid is the pad's printed grid, used only on the pad)
+     avoid-ai-design-ignore: SD9 (limestone ground is the app's brand ground) */
   @font-face {
     font-family: "Allo";
     src: url("fonts/AlloVariable.woff2") format("woff2");
@@ -28,400 +28,408 @@
   }
   :root {
     color-scheme: light;
-    --bg: #ece7e1;
-    --bg-2: #e4ded6;
-    --line: rgba(122, 109, 97, 0.22);
-    --line-soft: rgba(122, 109, 97, 0.14);
-    --text: #4a4039;
-    --text-2: #564c44;
-    --text-3: #63584f;
-    --accent: #9c560d;
-    --accent-text: #874a08;
-    --accent-soft: rgba(232, 165, 82, 0.18);
-    --accent-line: rgba(214, 138, 50, 0.44);
-    --btn-primary-bg: linear-gradient(145deg, #9c560d, #824508);
-    --btn-primary-bg-hover: linear-gradient(145deg, #884909, #6e3905);
-    --btn-primary-fg: #fffdf9;
-    --ok: #3a6929;
-    --bad: #a83c2a;
-    --info: #2c5e8a;
-    --info-soft: rgba(44, 94, 138, 0.13);
-    --sage: #5e8f4b;
-    --sage-step: #4f7d3e;
-    --on-sage: #ffffff;
-    --banner: linear-gradient(135deg, #3f7f86, #2e5f66);
-    --neu-dark-strong: rgba(154, 141, 126, 0.42);
-    --neu-dark-mid: rgba(154, 141, 126, 0.27);
-    --neu-light-strong: rgba(255, 253, 249, 0.86);
-    --neu-light-mid: rgba(255, 252, 248, 0.62);
-    --neu-rim-top: rgba(255, 254, 252, 0.85);
-    --neu-light-slope: rgba(255, 254, 251, 0.94);
-    --neu-light-tail: rgba(255, 253, 249, 0.60);
-    --neu-dark-slope: rgba(132, 118, 104, 0.34);
-    --neu-dark-tail: rgba(138, 124, 110, 0.20);
-    --neu-glow-amber: inset 2px 2px 5px rgba(255, 224, 178, 0.22), inset -2px -2px 5px rgba(74, 34, 2, 0.36);
-    --neu-glow-sage: inset 3px 3px 7px #567d45, inset -3px -3px 7px #9fd187;
+    --stone: #ece7e1;
+    --stone-2: #e3ddd4;
+    --bubble: #f4f0eb;
+    --pad: #dfe7d0;
+    --pad-grid: rgba(92, 126, 66, 0.15);
+    --pad-rule: rgba(92, 126, 66, 0.45);
+    --pad-bind: #c4cfae;
+    --ink: #4a4039;
+    --ink-2: #5d5249;
+    --muted: #675c52;
+    --rule: rgba(74, 64, 57, 0.16);
+    --rule-2: rgba(74, 64, 57, 0.30);
+    --caramel: #9c560d;
+    --caramel-text: #874a08;
+    --caramel-soft: rgba(232, 165, 82, 0.20);
+    --caramel-line: rgba(196, 120, 34, 0.42);
+    --on-caramel: #fffdf9;
+    --btn-bg: linear-gradient(145deg, #9c560d, #824508);
+    --btn-bg-hover: linear-gradient(145deg, #884909, #6e3905);
+    --btn-glow: inset 2px 2px 5px rgba(255, 224, 178, 0.22), inset -2px -2px 5px rgba(74, 34, 2, 0.36);
+    --sage: #4f7d3e;
+    --sage-text: #437034;
+    --meter: #7a6d62;
+    --paper: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 1px 2px rgba(74, 64, 57, 0.14), 0 14px 28px -12px rgba(74, 64, 57, 0.30);
+    --raise: inset 1px 1px 0 rgba(255, 254, 252, 0.85), -3px -3px 7px rgba(255, 254, 251, 0.94), 3px 3px 7px rgba(132, 118, 104, 0.34);
+    --press: inset 1.5px 1.5px 3px rgba(154, 141, 126, 0.42), inset -1.5px -1.5px 3px rgba(255, 253, 249, 0.86), inset 3.5px 3.5px 8px rgba(154, 141, 126, 0.27), inset -3.5px -3.5px 8px rgba(255, 252, 248, 0.62);
     --font: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --r: 20px;
-    --r-sm: 14px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --bg: #23201d;
-      --bg-2: #1c1917;
-      --line: rgba(240, 232, 222, 0.10);
-      --line-soft: rgba(240, 232, 222, 0.07);
-      --text: #efe9e1;
-      --text-2: #c4b9ae;
-      --text-3: #a1968b;
-      --accent: #e8a552;
-      --accent-text: #f3bc72;
-      --accent-soft: rgba(232, 165, 82, 0.13);
-      --accent-line: rgba(232, 165, 82, 0.30);
-      --btn-primary-bg: linear-gradient(145deg, #e8a552, #d9913b);
-      --btn-primary-bg-hover: linear-gradient(145deg, #f0b366, #e09c48);
-      --btn-primary-fg: #241911;
-      --ok: #80b86b;
-      --bad: #e0806c;
-      --info: #8bb8de;
-      --info-soft: rgba(139, 184, 222, 0.12);
-      --sage: #6f9e5b;
-      --sage-step: #6f9e5b;
-      --on-sage: #10170c;
-      --neu-dark-strong: rgba(9, 7, 5, 0.62);
-      --neu-dark-mid: rgba(9, 7, 5, 0.38);
-      --neu-light-strong: rgba(68, 61, 54, 0.20);
-      --neu-light-mid: rgba(58, 52, 46, 0.11);
-      --neu-rim-top: rgba(255, 248, 238, 0.07);
-      --neu-light-slope: rgba(68, 61, 54, 0.17);
-      --neu-light-tail: transparent;
-      --neu-dark-slope: rgba(8, 6, 4, 0.62);
-      --neu-dark-tail: rgba(8, 6, 4, 0.34);
-      --neu-glow-amber: inset 2px 2px 5px rgba(255, 236, 205, 0.30), inset -2px -2px 5px rgba(120, 66, 14, 0.40);
-      --neu-glow-sage: inset 3px 3px 7px #5d8a4b, inset -3px -3px 7px #8fbf79;
+      --stone: #23201d;
+      --stone-2: #2a2622;
+      --bubble: #2e2a26;
+      --pad: #252b21;
+      --pad-grid: rgba(176, 208, 146, 0.07);
+      --pad-rule: rgba(176, 208, 146, 0.24);
+      --pad-bind: #1b2018;
+      --ink: #efe9e1;
+      --ink-2: #cfc5ba;
+      --muted: #ab9f94;
+      --rule: rgba(240, 232, 222, 0.11);
+      --rule-2: rgba(240, 232, 222, 0.22);
+      --caramel: #e8a552;
+      --caramel-text: #f3bc72;
+      --caramel-soft: rgba(232, 165, 82, 0.16);
+      --caramel-line: rgba(232, 165, 82, 0.34);
+      --on-caramel: #241911;
+      --btn-bg: linear-gradient(145deg, #e8a552, #d9913b);
+      --btn-bg-hover: linear-gradient(145deg, #f0b366, #e09c48);
+      --btn-glow: inset 2px 2px 5px rgba(255, 236, 205, 0.30), inset -2px -2px 5px rgba(120, 66, 14, 0.40);
+      --sage: #8fbf79;
+      --sage-text: #8fbf79;
+      --meter: #b5aa9f;
+      --paper: 0 1px 0 rgba(255, 248, 238, 0.05) inset, 0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 30px -12px rgba(0, 0, 0, 0.65);
+      --raise: inset 1px 1px 0 rgba(255, 248, 238, 0.07), -3px -3px 7px rgba(68, 61, 54, 0.17), 3px 3px 7px rgba(8, 6, 4, 0.62);
+      --press: inset 1.5px 1.5px 3px rgba(9, 7, 5, 0.62), inset -1.5px -1.5px 3px rgba(68, 61, 54, 0.20), inset 3.5px 3.5px 8px rgba(9, 7, 5, 0.38), inset -3.5px -3.5px 8px rgba(58, 52, 46, 0.11);
     }
-  }
-  :root {
-    --neu-raised-sm:
-      inset 1px 1px 0 var(--neu-rim-top),
-      -5px -5px 11px var(--neu-light-slope), -12px -12px 22px var(--neu-light-tail),
-      5px 5px 11px var(--neu-dark-slope), 12px 12px 22px var(--neu-dark-tail);
-    --neu-raised-xs:
-      inset 1px 1px 0 var(--neu-rim-top),
-      -3px -3px 7px var(--neu-light-slope), 3px 3px 7px var(--neu-dark-slope);
-    --neu-recessed-sm:
-      inset 1.5px 1.5px 3px var(--neu-dark-strong), inset -1.5px -1.5px 3px var(--neu-light-strong),
-      inset 3.5px 3.5px 8px var(--neu-dark-mid), inset -3.5px -3.5px 8px var(--neu-light-mid);
-    --neu-recessed-xs:
-      inset 1px 1px 2px var(--neu-dark-mid), inset -1px -1px 2px var(--neu-light-mid);
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line) var(--bg); }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--font);
-    caret-color: var(--accent); accent-color: var(--accent); }
-  ::selection { background: var(--accent-line); color: var(--text); }
-  a { color: var(--accent-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--rule-2) var(--stone); }
+  body { margin: 0; background: var(--stone); color: var(--ink); font: 400 17px/1.55 var(--font);
+    caret-color: var(--caramel); accent-color: var(--caramel); }
+  ::selection { background: var(--caramel-line); color: var(--ink); }
+  a { color: var(--caramel-text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  :focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; border-radius: 4px; }
   .btn:focus-visible { border-radius: 999px; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
-  .mono { font-family: var(--mono); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
   .num { font-variant-numeric: tabular-nums; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .skip { position: absolute; left: 12px; top: -60px; padding: 10px 16px; border-radius: 999px; background: var(--bg);
-    box-shadow: var(--neu-raised-xs); color: var(--text); z-index: 10; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 999px; background: var(--stone); color: var(--ink); box-shadow: var(--raise); }
   .skip:focus { top: 12px; }
-  svg.i { width: 15px; height: 15px; flex: none; vertical-align: -2px; }
-  .yes { color: var(--ok); }
-  .no { color: var(--bad); }
-  .none { color: var(--text-3); }
+  svg.i { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .topbar { border-bottom: 1px solid var(--line); }
-  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 650; font-size: 19px; }
+  /* Nav */
+  .top { border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 19px; }
   .brand img { width: 30px; height: 30px; }
-  .topbar nav { display: flex; align-items: center; gap: 6px; }
-  .topbar nav a.link { color: var(--text-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 10px; }
-  .topbar nav a.link:hover { color: var(--accent-text); }
+  .top nav { display: flex; align-items: center; gap: 4px; }
+  .top nav .link { color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: 15px; padding: 6px 12px; }
+  .top nav .link:hover { color: var(--caramel-text); }
 
-  /* Buttons as in the app: raised at rest, pressed in on hover and press */
-  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 22px;
-    font: 600 15px/1 var(--font); text-decoration: none; border: 1px solid var(--line-soft); cursor: pointer;
-    background: var(--bg); color: var(--text); box-shadow: var(--neu-raised-xs); transition: box-shadow .15s ease-out, background .15s ease-out; }
-  .btn:hover, .btn:active { box-shadow: var(--neu-recessed-sm); }
-  .btn.primary { background: var(--btn-primary-bg); color: var(--btn-primary-fg); border-color: transparent;
-    box-shadow: var(--neu-raised-xs), var(--neu-glow-amber); }
-  .btn.primary:hover, .btn.primary:active { background: var(--btn-primary-bg-hover); box-shadow: var(--neu-recessed-sm), var(--neu-glow-amber); }
-  .btn.sm { padding: 9px 15px; font-size: 14px; }
+  /* Buttons keep the app's raised-then-pressed feel */
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 13px 24px; cursor: pointer;
+    font: 600 15px/1 var(--font); text-decoration: none; border: 1px solid var(--rule); background: var(--stone); color: var(--ink);
+    box-shadow: var(--raise); transition: box-shadow .15s ease-out, background .15s ease-out; }
+  .btn:hover, .btn:active { box-shadow: var(--press); }
+  .btn.primary { background: var(--btn-bg); color: var(--on-caramel); border-color: transparent; box-shadow: var(--raise), var(--btn-glow); }
+  .btn.primary:hover, .btn.primary:active { background: var(--btn-bg-hover); box-shadow: var(--press), var(--btn-glow); }
+  .btn.sm { padding: 9px 16px; font-size: 14px; }
 
-  /* Opening: the claim, the action, then the product doing it */
-  .hero { padding: 76px 0 0; }
-  h1 { font-weight: 660; font-size: 72px; line-height: 1.02; letter-spacing: -0.028em; margin: 0 0 24px; max-width: 13em; text-wrap: balance; }
-  .lede { font-size: 20px; line-height: 1.5; color: var(--text-2); margin: 0 0 28px; max-width: 33em; text-wrap: pretty; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-  .cta p { margin: 0; font-size: 15px; color: var(--text-3); }
-  .cta p a { font-weight: 600; }
+  /* Opening */
+  .open { padding: 76px 0 0; }
+  .open-head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  h1 { font-weight: 640; font-size: 84px; line-height: 0.98; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+  .lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); margin: 0 0 24px; text-wrap: pretty; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .cta a.quiet { font-weight: 600; font-size: 15px; }
+  .fine { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
 
-  .figure { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 44px; align-items: center; margin: 56px 0 0; }
-  .chat { background: var(--bg); border-radius: var(--r); box-shadow: var(--neu-raised-sm); overflow: hidden; }
-  .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); }
-  .chat-head b { font-weight: 650; }
-  .tag { border-radius: 999px; padding: 3px 10px; font: 600 12px/1.4 var(--font); color: var(--info); background: var(--info-soft); }
-  .chat-body { padding: 18px 20px 8px; }
-  .msg { position: relative; max-width: 84%; margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
-  .msg.you { margin-left: auto; background: var(--accent-soft); border: 1px solid var(--accent-line); border-bottom-right-radius: 6px; }
-  .msg.tutor { background: var(--bg); box-shadow: var(--neu-raised-xs); border-bottom-left-radius: 6px; }
-  .who { display: block; font-size: 12px; font-weight: 650; color: var(--text-3); margin-bottom: 2px; }
-  .check { position: relative; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 0 0 12px; padding: 10px 14px;
-    border-radius: var(--r-sm); background: var(--bg-2); box-shadow: var(--neu-recessed-sm); font-size: 14px; }
-  .check > b { font-weight: 650; }
-  .check span { display: inline-flex; align-items: center; gap: 5px; }
-  .check .lbl { color: var(--text); }
-  /* Reference marks tie each part of the exchange to its note */
-  .mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none;
-    font: 600 12px/1 var(--mono); color: var(--accent-text); background: var(--bg); box-shadow: var(--neu-raised-xs); }
-  .msg .mark, .check .mark { position: absolute; top: 50%; transform: translateY(-50%); }
-  .msg.you .mark { left: -34px; }
-  .msg.tutor .mark { right: -34px; }
-  .check .mark { right: 12px; }
-  .notes { list-style: none; margin: 0; padding: 0; }
-  .notes li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; margin: 0 0 22px; color: var(--text-2); }
-  .notes li:last-child { margin-bottom: 0; }
-  .notes b { color: var(--text); font-weight: 650; }
+  /* The pad sheet: the one paper object */
+  .sheet { position: relative; margin: 60px 0 0; border-radius: 3px; background-color: var(--pad); box-shadow: var(--paper);
+    background-image: linear-gradient(var(--pad-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pad-grid) 1px, transparent 1px);
+    background-size: 20px 20px; background-position: -1px -1px; overflow: hidden; }
+  .sheet::before { content: ""; display: block; height: 10px; background: var(--pad-bind); border-bottom: 1px dashed var(--pad-rule); }
+  .fields { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; border-bottom: 3px double var(--pad-rule); background: var(--pad); }
+  .field { padding: 10px 20px 11px; border-left: 1px solid var(--pad-rule); min-width: 0; }
+  .field:first-child { border-left: 0; }
+  .field span { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .field b { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; line-height: 1.4; }
+  .field .locked { color: var(--caramel-text); }
+  .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
-  h2 { font-weight: 650; font-size: 38px; line-height: 1.1; letter-spacing: -0.018em; margin: 0 0 16px; text-wrap: balance; }
-  .body { font-size: 18px; color: var(--text-2); max-width: 34em; }
-  .body p { margin: 0 0 14px; }
+  .work { position: relative; padding: 20px 24px 32px 96px; border-right: 1px solid var(--pad-rule); }
+  .work::before { content: ""; position: absolute; top: 0; bottom: 0; left: 79px; border-left: 1px solid var(--pad-rule); }
+  .try { position: relative; margin: 0 0 20px; }
+  .given { position: relative; margin: 0; font-size: 15px; line-height: 40px; color: var(--ink-2); }
+  .given:last-of-type { margin-bottom: 20px; padding-bottom: 19px; border-bottom: 1px solid var(--pad-rule); }
+  .try-label { position: absolute; left: -84px; top: 0; width: 62px; text-align: right; font-size: 13px; line-height: 40px; color: var(--muted); }
+  .eq { font: 400 17px/40px var(--mono); white-space: nowrap; }
+  .err { position: relative; display: inline-block; padding: 0 4px; margin-left: 10px; }
+  .err svg { position: absolute; left: -10px; right: -10px; top: 3px; bottom: 3px; width: calc(100% + 20px); height: calc(100% - 6px); overflow: visible; }
+  .err ellipse { fill: none; stroke: var(--caramel); stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .boxed { display: inline-block; border: 2px solid var(--sage); padding: 0 10px; line-height: 34px; }
+  .ok { color: var(--sage-text); }
+  .bad { color: var(--caramel-text); }
+  .eq .ok { display: inline-flex; vertical-align: -2px; margin-left: 10px; }
+  .eq .ok svg.i { width: 18px; height: 18px; stroke-width: 2.4; }
 
-  /* Syllabus: prose beside the app's own course tile */
-  .syllabus { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 72px; align-items: center; padding: 128px 0 0; }
-  .course { background: var(--bg); border-radius: var(--r); box-shadow: var(--neu-raised-sm); overflow: hidden; max-width: 380px; width: 100%; justify-self: end; }
-  .banner { height: 72px; position: relative; overflow: hidden; background: var(--banner); }
-  .banner::before { content: ""; position: absolute; width: 130px; height: 130px; right: -30px; top: -52px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); }
-  .course-body { padding: 14px 18px 18px; }
-  .course-code { font-weight: 650; font-size: 17px; }
-  .course-title { color: var(--text-2); font-size: 15px; margin-bottom: 12px; }
-  .row { display: flex; justify-content: space-between; font-size: 14px; margin: 0 0 6px; }
-  .row .mono { font-size: 13px; }
-  .track { height: 8px; border-radius: 999px; background: var(--bg-2); box-shadow: var(--neu-recessed-sm); overflow: hidden; }
-  .track i { display: block; height: 100%; width: 62%; border-radius: 999px; background: linear-gradient(90deg, #8a6a1e, var(--sage)); }
+  .thread { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 26px; }
+  .msg { max-width: 88%; padding: 9px 14px 10px; border-radius: 14px; font-size: 15px; line-height: 1.45; }
+  .msg .who { display: block; font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 1px; }
+  .msg.you { align-self: flex-end; background: var(--caramel-soft); border: 1px solid var(--caramel-line); border-bottom-right-radius: 4px; }
+  .msg.tutor { align-self: flex-start; background: var(--bubble); box-shadow: 0 1px 2px rgba(74, 64, 57, 0.16); border-bottom-left-radius: 4px; }
+  .sys { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); padding: 0 4px; }
+  .sys b { font-weight: 650; color: var(--ink); }
 
-  /* Mastery: a real sequence, so it gets steps. Depth goes from pressed-in to raised as a topic climbs. */
-  .mastery { padding: 128px 0 0; }
-  .stairs { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
-  .stairs li { border-radius: var(--r-sm); padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-start; }
-  .stairs b { font-weight: 650; font-size: 16px; }
-  .stairs span { font-size: 14px; color: var(--text-2); }
-  .s1 { height: 92px; background: var(--bg-2); box-shadow: var(--neu-recessed-sm); }
-  .s2 { height: 122px; background: var(--bg-2); box-shadow: var(--neu-recessed-xs); }
-  .s3 { height: 152px; background: var(--bg); border: 1px solid var(--line); }
-  .s4 { height: 182px; background: var(--bg); box-shadow: var(--neu-raised-xs); }
-  .s5 { height: 212px; background: var(--sage-step); color: var(--on-sage); box-shadow: var(--neu-raised-sm), var(--neu-glow-sage); }
-  .stairs .s5 span { color: var(--on-sage); }
+  /* Shared section type */
+  h2 { font-weight: 640; font-size: 40px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; text-wrap: balance; }
+  .prose { max-width: 34em; color: var(--ink-2); }
+  .prose p { margin: 0 0 14px; }
+  .caption { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
 
-  /* Pricing: a comparison table for the three monthly plans, then the two billing options */
-  .pricing { padding: 128px 0 0; }
-  .plans { width: 100%; border-collapse: separate; border-spacing: 0; margin: 36px 0 0; font-size: 15px; }
-  .plans th, .plans td { padding: 13px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
-  .plans thead th { border-bottom: 1px solid var(--line); vertical-align: bottom; padding-top: 22px; }
-  .plans thead th:first-child { width: 31%; }
-  .plans tbody th { font-weight: 550; color: var(--text-2); }
-  .plans tfoot td { border-bottom: 0; padding-top: 18px; padding-bottom: 22px; }
-  .plans .f { background: var(--accent-soft); }
-  .plans thead .f { border-radius: var(--r-sm) var(--r-sm) 0 0; }
-  .plans tfoot .f { border-radius: 0 0 var(--r-sm) var(--r-sm); }
-  .plan-name { display: block; font-weight: 650; font-size: 16px; color: var(--text); }
-  .plan-price { display: block; font-weight: 750; font-size: 30px; letter-spacing: -0.01em; margin-top: 4px; color: var(--text); }
-  .plan-price small { font-size: 15px; font-weight: 550; color: var(--text-3); letter-spacing: 0; }
-  .plans td small { display: block; color: var(--text-2); font-size: 13px; }
-  .plans tfoot .btn { width: 100%; }
+  /* Course plan */
+  .plan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; padding: 136px 0 0; align-items: start; }
+  .topics { list-style: none; margin: 0 0 28px; padding: 0; border-top: 1px solid var(--rule-2); }
+  .topics li { display: grid; grid-template-columns: minmax(0, 1fr) auto 104px; gap: 16px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .topics li > span:last-child { font-size: 14px; color: var(--ink-2); }
+  .meter { display: inline-flex; gap: 3px; }
+  .meter i { width: 18px; height: 6px; border-radius: 2px; background: var(--rule-2); }
+  .meter i.on { background: var(--meter); }
+  .cal { display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .cal > * { background: var(--stone); min-height: 58px; padding: 7px 9px; font-size: 13px; line-height: 1.3; }
+  .cal .dh { min-height: 0; padding: 6px 9px; color: var(--muted); font-size: 12px; }
+  .cal .wk { color: var(--muted); font-size: 12px; display: flex; align-items: center; }
+  .cal .rev { color: var(--caramel-text); }
+  .cal .rev::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--caramel); margin-right: 6px; vertical-align: 1px; }
+  .cal .mock { font-weight: 600; }
+  .cal .exam { font-weight: 650; color: var(--caramel-text); box-shadow: inset 0 0 0 2px var(--caramel); }
 
-  .alt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin: 40px 0 0; }
-  .alt h3 { grid-column: 1 / -1; font-size: 18px; font-weight: 650; margin: 0 0 4px; }
-  .alt-item { display: flex; gap: 20px; align-items: center; justify-content: space-between; padding: 18px 0; border-top: 1px solid var(--line); }
-  .alt-item p { margin: 0; color: var(--text-2); font-size: 15px; }
-  .alt-item p b { color: var(--text); font-weight: 650; font-size: 16px; }
-  .alt-item .btn { flex: none; }
+  /* Mastery: one topic's path */
+  .mastery { padding: 136px 0 0; }
+  .chart { display: grid; grid-template-columns: 220px minmax(0, 1fr); margin: 44px 0 0; }
+  .levels { list-style: none; margin: 0; padding: 0; }
+  .levels li { height: 64px; padding: 10px 16px 0 0; border-top: 1px solid var(--rule); }
+  .levels b { display: block; font-weight: 650; font-size: 15px; line-height: 1.3; }
+  .levels span { font-size: 13px; color: var(--muted); }
+  .levels li:first-child b { color: var(--sage-text); }
+  .plot { position: relative; height: 320px; border-left: 1px solid var(--rule-2);
+    background-image: linear-gradient(var(--rule) 1px, transparent 1px); background-size: 100% 64px; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .plot polyline { fill: none; stroke: var(--caramel); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--stone); border: 2.5px solid var(--caramel); }
+  .dot.top { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--sage); border-color: var(--sage); }
+  .xaxis { grid-column: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule-2); }
+  .xaxis span { text-align: center; font: 550 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--muted); padding-top: 10px; }
+  .chart-note { grid-column: 2; font-size: 13px; color: var(--muted); margin: 18px 0 0; }
 
-  footer { border-top: 1px solid var(--line); margin-top: 120px; padding: 24px 0 44px; color: var(--text-3); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  /* Price sheet */
+  .plans-sec { padding: 136px 0 0; }
+  .prices { margin: 40px 0 0; border-top: 3px double var(--rule-2); }
+  .price-row { display: grid; grid-template-columns: 230px 190px minmax(0, 1fr) 170px; gap: 24px; align-items: center; padding: 22px 20px; border-bottom: 1px solid var(--rule); }
+  .price-row h3 { margin: 0; font-size: 18px; font-weight: 650; line-height: 1.25; }
+  .price-row h3 span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+  .price { font-weight: 700; font-size: 26px; letter-spacing: -0.01em; line-height: 1.1; justify-self: start; }
+  .price small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .price-row p { margin: 0; font-size: 15px; color: var(--ink-2); }
+  .price-row .btn { width: 100%; }
+  .price-row.rec { position: relative; z-index: 1; background: var(--pad); border-radius: 3px; border-bottom-color: transparent; box-shadow: var(--paper); margin: -1px 0 0; }
+  .price-row.rec .price { border: 2px solid var(--caramel); padding: 4px 10px; }
 
-  @media (max-width: 1020px) {
-    h1 { font-size: 54px; }
-    .figure { grid-template-columns: 1fr; gap: 32px; }
-    .notes { max-width: 36em; }
-    .syllabus { gap: 48px; }
-  }
-  @media (max-width: 760px) {
-    .wrap { padding: 0 20px; }
-    .topbar nav a.link { display: none; }
-    .hero { padding-top: 44px; }
-    h1 { font-size: 40px; }
-    .lede { font-size: 18px; }
-    h2 { font-size: 30px; }
-    .msg { max-width: 90%; }
-    .msg.you .mark, .msg.tutor .mark { top: -9px; transform: none; }
-    .msg.you .mark { left: -9px; }
-    .msg.tutor .mark { right: -9px; }
-    .check { padding-right: 44px; }
-    .syllabus { grid-template-columns: 1fr; padding-top: 88px; }
-    .course { justify-self: start; }
-    .mastery, .pricing { padding-top: 88px; }
-    .stairs { grid-template-columns: 1fr; gap: 10px; }
-    .stairs li { height: auto; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .s1 { margin-right: 25%; } .s2 { margin-right: 18.75%; } .s3 { margin-right: 12.5%; } .s4 { margin-right: 6.25%; }
-    .alt { grid-template-columns: 1fr; }
-    .alt-item { flex-wrap: wrap; }
-    footer { margin-top: 88px; }
-  }
-  @media (max-width: 640px) {
-    .plans, .plans thead, .plans tbody, .plans tfoot { display: block; }
-    .plans tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .plans thead th:first-child, .plans tfoot td:first-child { display: none; }
-    .plans tbody th { grid-column: 1 / -1; padding: 14px 4px 2px; border-bottom: 0; font-size: 14px; }
-    .plans th, .plans td { padding-left: 8px; padding-right: 8px; font-size: 14px; }
-    .plan-price { font-size: 24px; }
-    .plans tfoot .btn { padding: 10px 6px; font-size: 13px; line-height: 1.15; min-height: 40px; }
+  footer { margin-top: 128px; border-top: 1px solid var(--rule); padding: 24px 0 44px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .err ellipse { animation: draw .9s cubic-bezier(.2, .7, .2, 1) .5s both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
+  }
+
+  @media (max-width: 1080px) {
+    h1 { font-size: 68px; }
+    .open-head { grid-template-columns: 1fr; gap: 28px; }
+    .plan { grid-template-columns: 1fr; gap: 40px; }
+    .price-row { grid-template-columns: 200px 170px minmax(0, 1fr); }
+    .price-row .btn { grid-column: 3; justify-self: start; width: auto; }
+  }
+  @media (max-width: 900px) {
+    .sheet-body { grid-template-columns: 1fr; }
+    .work { border-right: 0; border-bottom: 1px solid var(--pad-rule); }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .top nav .link { display: none; }
+    .open { padding-top: 44px; }
+    h1 { font-size: 44px; line-height: 1.02; }
+    .lede { font-size: 18px; }
+    h2 { font-size: 31px; }
+    .sheet { margin-top: 40px; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    .field { border-left: 0; border-top: 1px solid var(--pad-rule); padding: 8px 14px 9px; }
+    .field:nth-child(-n+2) { border-top: 0; }
+    .field:nth-child(even) { border-left: 1px solid var(--pad-rule); }
+    .work { padding: 16px 14px 24px 70px; }
+    .work::before { left: 58px; }
+    .try-label { left: -66px; width: 50px; font-size: 12px; }
+    .eq { font-size: 14.5px; }
+    .given { font-size: 14px; line-height: 20px; padding: 10px 0; }
+    .given .try-label { line-height: 20px; top: 10px; }
+    .thread { padding: 18px 14px 22px; }
+    .msg { max-width: 94%; }
+    .plan, .mastery, .plans-sec { padding-top: 92px; }
+    .topics li { grid-template-columns: minmax(0, 1fr) auto 86px; gap: 10px; font-size: 14px; }
+    .topics li > span:last-child { font-size: 13px; }
+    .meter i { width: 12px; }
+    .cal { grid-template-columns: 40px repeat(5, minmax(0, 1fr)); }
+    .cal > * { padding: 6px 5px; font-size: 11.5px; min-height: 52px; }
+    .cal .rev::before { display: block; margin: 0 0 4px; }
+    .chart { grid-template-columns: 116px minmax(0, 1fr); }
+    .levels span { display: none; }
+    .levels li { padding-top: 0; display: flex; align-items: center; }
+    .levels b { font-size: 13.5px; }
+    .xaxis span { font-size: 11px; }
+    .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; padding: 20px 4px; }
+    .price-row.rec { padding: 20px 14px; margin: 0 -10px; }
+    .price-row p { grid-column: 1 / -1; }
+    .price-row .btn { grid-column: 1 / -1; justify-self: start; }
+    footer { margin-top: 96px; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">Retained</a>
     <nav aria-label="Main">
       <a class="link" href="#how">How it works</a>
-      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#plans">Plans</a>
       <a class="btn sm" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
     </nav>
   </div>
 </header>
 
 <main id="main" class="wrap">
-  <section class="hero" aria-labelledby="title">
-    <h1 id="title">The AI tutor that makes you try first.</h1>
-    <p class="lede">Retained works on your college STEM courses. It keeps the answer locked until you attempt the problem, then grades your work with a math engine.</p>
-    <div class="cta">
-      <a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
-      <p>Founding students pay $5 a month, locked while subscribed. <a href="#pricing">Compare plans</a></p>
+  <section class="open" aria-labelledby="title">
+    <div class="open-head">
+      <h1 id="title">The AI tutor that makes you try first.</h1>
+      <div>
+        <p class="lede">Retained works on your college STEM courses. It keeps the answer key locked until you attempt the problem, and SymPy, a symbolic math engine, grades what you write.</p>
+        <div class="cta">
+          <a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get early access</a>
+          <a class="quiet" href="#plans">See plans</a>
+        </div>
+        <p class="fine">Founding students pay $5 a month, locked while subscribed.</p>
+      </div>
     </div>
 
-    <figure class="figure" id="how">
-      <div class="chat" role="group" aria-label="Example tutoring exchange">
-        <div class="chat-head"><b>Tutor</b><span class="tag">Block on an incline, part b</span></div>
-        <div class="chat-body">
-          <div class="msg you"><span class="mark" aria-hidden="true">1</span><span class="who">You</span>Can you just give me the acceleration for 3b?</div>
-          <div class="msg tutor"><span class="who">Retained</span>Show me your attempt first. What forces act on the block along the incline?</div>
-          <div class="msg you"><span class="who">You</span><span class="mono">a = g(sin&theta; + &mu; cos&theta;)</span></div>
-          <div class="check"><b>Math check</b>
-            <span class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Correct:</span><span class="lbl">gravity term</span></span>
-            <span class="no"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Wrong:</span><span class="lbl">friction term sign</span></span>
-            <span class="mark" aria-hidden="true">2</span>
+    <figure class="sheet" id="how" aria-label="Example: a physics problem worked in Retained">
+      <div class="fields">
+        <div class="field"><span>Course</span><b>PHYS 172</b></div>
+        <div class="field"><span>Problem</span><b>3b, block sliding down an incline</b></div>
+        <div class="field"><span>Answer key</span><b class="locked"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7.2" width="9" height="6.3" rx="1.4"/><path d="M5.6 7.2V5.1a2.4 2.4 0 0 1 4.8 0v2.1"/></svg>Locked until you try</b></div>
+        <div class="field"><span>Sheet</span><b class="num">1 of 1</b></div>
+      </div>
+      <div class="sheet-body">
+        <div class="work">
+          <p class="given"><span class="try-label">Given</span>Block slides down an incline at angle &theta;, kinetic friction &mu;.</p>
+          <p class="given"><span class="try-label">Find</span>Its acceleration a along the incline.</p>
+          <div class="try">
+            <span class="try-label">Try 1</span>
+            <div class="eq">&Sigma;F = mg sin&theta; <span class="err">+ &mu;mg cos&theta;<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="20" rx="49" ry="18.5" transform="rotate(-2 50 20)" pathLength="1"/></svg></span><span class="sr"> (friction term marked wrong)</span></div>
+            <div class="eq">a = g(sin&theta; + &mu; cos&theta;)</div>
           </div>
-          <div class="msg tutor"><span class="mark" aria-hidden="true">3</span><span class="who">Retained</span>Close. Which way does friction act when the block slides down? Fix that term and resubmit.</div>
+          <div class="try">
+            <span class="try-label">Try 2</span>
+            <div class="eq">&Sigma;F = mg sin&theta; &minus; &mu;mg cos&theta;</div>
+            <div class="eq"><span class="boxed">a = g(sin&theta; &minus; &mu; cos&theta;)</span><span class="ok"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span class="sr">marked correct</span></span></div>
+          </div>
+        </div>
+        <div class="thread" role="group" aria-label="Tutor conversation">
+          <div class="msg you"><span class="who">You</span>Can you just give me the acceleration for 3b?</div>
+          <div class="msg tutor"><span class="who">Retained</span>Show me your attempt first. What forces act on the block along the incline?</div>
+          <div class="sys bad"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg><span><b>SymPy, try 1:</b> the friction term has the wrong sign.</span></div>
+          <div class="msg tutor"><span class="who">Retained</span>Close. Which way does friction act when the block slides down? Fix that term and resubmit.</div>
+          <div class="sys ok"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span><b>SymPy, try 2:</b> correct.</span></div>
+          <div class="msg tutor"><span class="who">Retained</span>That's it. Friction on an incline comes back for review tomorrow.</div>
         </div>
       </div>
-      <figcaption>
-        <ol class="notes">
-          <li><span class="mark" aria-hidden="true">1</span><span><b>The answer stays locked.</b> The key for 3b sits in code until you submit an attempt, so the tutor has nothing to leak.</span></li>
-          <li><span class="mark" aria-hidden="true">2</span><span><b>SymPy grades it.</b> A symbolic math engine checks your expression and marks what's right and what isn't.</span></li>
-          <li><span class="mark" aria-hidden="true">3</span><span><b>You make the fix.</b> The tutor points at the wrong term and hands the next step back to you.</span></li>
-        </ol>
-      </figcaption>
     </figure>
   </section>
 
-  <section class="syllabus" aria-labelledby="syllabus-title">
+  <section class="plan" aria-labelledby="plan-title">
     <div>
-      <h2 id="syllabus-title">It runs on your syllabus</h2>
-      <div class="body">
+      <h2 id="plan-title">Your syllabus becomes the plan</h2>
+      <div class="prose">
         <p>Import your syllabus and notes. Retained builds the topic list and your exam calendar, then plans each session around what's due next.</p>
-        <p>Your progress carries over between sessions, so you pick up where you stopped. Starting mid-semester works too: pick the unit you're on.</p>
+        <p>Your progress carries over from one session to the next. Starting mid-semester works too: pick the unit you're on.</p>
       </div>
     </div>
-    <div class="course" role="img" aria-label="Example course tile from the Retained dashboard: PHYS 172, Modern Mechanics, 3 topics due for review today, 62 percent progress, 50 of 80 topics.">
-      <div class="banner"></div>
-      <div class="course-body">
-        <div class="course-code">PHYS 172</div>
-        <div class="course-title">Modern Mechanics</div>
-        <div class="row"><span>Next review</span><span class="mono">3 topics today</span></div>
-        <div class="row"><span>Progress</span><span class="mono num">62% (50/80)</span></div>
-        <div class="track"><i></i></div>
+    <figure style="margin:0" aria-label="Example plan for PHYS 172: four topics with their mastery levels, and two weeks of reviews leading to a mock exam and Exam 2.">
+      <p class="caption">Example plan, PHYS 172</p>
+      <ul class="topics">
+        <li><span>Momentum principle</span><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span>Independent</span></li>
+        <li><span>Friction and inclines</span><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span><span>Assisted</span></li>
+        <li><span>Energy principle</span><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span>Learning</span></li>
+        <li><span>Angular momentum</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Not assessed</span></li>
+      </ul>
+      <div class="cal">
+        <span class="dh"></span><span class="dh">Mon</span><span class="dh">Tue</span><span class="dh">Wed</span><span class="dh">Thu</span><span class="dh">Fri</span>
+        <span class="wk">Wk 7</span><span></span><span class="rev">Review</span><span></span><span class="rev">Review</span><span></span>
+        <span class="wk">Wk 8</span><span class="rev">Review</span><span></span><span class="mock">Mock exam</span><span></span><span class="exam">Exam 2</span>
       </div>
-    </div>
+    </figure>
   </section>
 
   <section class="mastery" aria-labelledby="mastery-title">
-    <h2 id="mastery-title">Each topic climbs to Retained</h2>
-    <div class="body">
-      <p>A topic moves up as you solve its problems with fewer hints. Reviews come back 1, 3 and 7 days later, and you get a mock exam before each test.</p>
+    <h2 id="mastery-title">Retained means you can still solve it days later</h2>
+    <div class="prose">
+      <p>Each topic sits on one of five levels and moves up only when you solve its problems. Reviews come back 1, 3 and 7 days after you learn a topic, and you get a mock exam before each test.</p>
     </div>
-    <ol class="stairs" aria-label="Mastery levels, lowest to highest">
-      <li class="s1"><b>Not assessed</b><span>No attempts yet</span></li>
-      <li class="s2"><b>Learning</b><span>Working through it</span></li>
-      <li class="s3"><b>Assisted</b><span>Solves it with hints</span></li>
-      <li class="s4"><b>Independent</b><span>Solves it alone</span></li>
-      <li class="s5"><b>Retained</b><span>Still solves it days later</span></li>
-    </ol>
+    <div class="chart">
+      <ol class="levels" reversed aria-label="Mastery levels, highest first">
+        <li><b>Retained</b><span>Still solves it days later</span></li>
+        <li><b>Independent</b><span>Solves it alone</span></li>
+        <li><b>Assisted</b><span>Solves it with hints</span></li>
+        <li><b>Learning</b><span>Working through it</span></li>
+        <li><b>Not assessed</b><span>No attempts yet</span></li>
+      </ol>
+      <div class="plot" role="img" aria-label="Example path for one topic: not assessed before the first try, assisted after it, independent at the day 1 and day 3 reviews, and retained at the day 7 review.">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="10,90 30,90 30,50 50,50 50,30 70,30 90,30 90,10"/></svg>
+        <span class="dot" style="left:10%;top:90%"></span>
+        <span class="dot" style="left:30%;top:50%"></span>
+        <span class="dot" style="left:50%;top:30%"></span>
+        <span class="dot" style="left:70%;top:30%"></span>
+        <span class="dot top" style="left:90%;top:10%"></span>
+      </div>
+      <div class="xaxis" aria-hidden="true"><span>Before</span><span>Try 1</span><span>Day 1</span><span>Day 3</span><span>Day 7</span></div>
+      <p class="chart-note">Example path for one topic across its reviews.</p>
+    </div>
   </section>
 
-  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
-    <h2 id="pricing-title">Start free, or lock in $5 a month</h2>
-    <div class="body">
-      <p>Every monthly plan includes unlimited flashcards and practice, plus photo checks of handwritten work.</p>
+  <section class="plans-sec" id="plans" aria-labelledby="plans-title">
+    <h2 id="plans-title">Start free on two courses</h2>
+    <div class="prose">
+      <p>Founding students pay $5 a month, and the rate stays locked while they're subscribed. Monthly plans include unlimited flashcards and practice, plus photo checks of handwritten work.</p>
     </div>
-    <table class="plans">
-      <caption class="sr">Monthly plans compared</caption>
-      <thead>
-        <tr>
-          <th scope="col"><span class="sr">Feature</span></th>
-          <th scope="col"><span class="plan-name">Free Starter</span><span class="plan-price num">$0</span></th>
-          <th scope="col" class="f"><span class="plan-name">Founding Student</span><span class="plan-price num">$5<small>/mo</small></span></th>
-          <th scope="col"><span class="plan-name">Student Pro</span><span class="plan-price num">$6.99<small>/mo</small></span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Courses</th><td class="num">2</td><td class="f num">Up to 20</td><td class="num">Up to 30</td></tr>
-        <tr><th scope="row">AI tutor turns</th><td>15 a week</td><td class="f">No weekly cap<small>Fair-use monthly allowance</small></td><td>No weekly cap<small>Higher monthly allowance</small></td></tr>
-        <tr><th scope="row">Flashcards and practice</th><td>Unlimited</td><td class="f">Unlimited</td><td>Unlimited</td></tr>
-        <tr><th scope="row">Photo check of handwritten work</th>
-          <td class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
-          <td class="f yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
-          <td class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td></tr>
-        <tr><th scope="row">Practice exams from your past exams</th>
-          <td class="none"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Not included</span></td>
-          <td class="f yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
-          <td class="yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td></tr>
-        <tr><th scope="row">Price locked while subscribed</th>
-          <td class="none"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Not included</span></td>
-          <td class="f yes"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Included</span></td>
-          <td class="none"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Not included</span></td></tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <td></td>
-          <td><a class="btn" data-plan="free" href="mailto:hello@retained.space?subject=Free%20Starter">Start free</a></td>
-          <td class="f"><a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get Founding</a></td>
-          <td><a class="btn" data-plan="pro" href="mailto:hello@retained.space?subject=Student%20Pro">Get Student Pro</a></td>
-        </tr>
-      </tfoot>
-    </table>
-
-    <div class="alt">
-      <h3>Other ways to pay</h3>
-      <div class="alt-item">
-        <p><b>Semester Pass, <span class="num">$24</span> per 4-month term.</b> Pay once for the term. Up to 30 courses and no weekly turn cap.</p>
+    <div class="prices">
+      <div class="price-row">
+        <h3>Free Starter</h3>
+        <div class="price num">$0</div>
+        <p>2 courses and 15 AI tutor turns a week.</p>
+        <a class="btn" data-plan="free" href="mailto:hello@retained.space?subject=Free%20Starter">Start free</a>
+      </div>
+      <div class="price-row rec">
+        <h3>Founding Student<span>For early users, rate locked</span></h3>
+        <div class="price num">$5<small>/mo</small></div>
+        <p>Up to 20 courses, no weekly turn cap with a fair-use monthly AI allowance, and practice exams built from your past exams.</p>
+        <a class="btn primary" data-plan="founding" href="mailto:hello@retained.space?subject=Founding%20Student%20access">Get Founding</a>
+      </div>
+      <div class="price-row">
+        <h3>Student Pro</h3>
+        <div class="price num">$6.99<small>/mo</small></div>
+        <p>Up to 30 courses, a higher monthly AI allowance, and practice exams built from your past exams.</p>
+        <a class="btn" data-plan="pro" href="mailto:hello@retained.space?subject=Student%20Pro">Get Student Pro</a>
+      </div>
+      <div class="price-row">
+        <h3>Semester Pass<span>One payment per term</span></h3>
+        <div class="price num">$24<small>/term</small></div>
+        <p>A 4-month term with up to 30 courses and no weekly turn cap.</p>
         <a class="btn" data-plan="semester" href="mailto:hello@retained.space?subject=Semester%20Pass">Get the pass</a>
       </div>
-      <div class="alt-item">
-        <p><b>Summer Vault, <span class="num">$2</span>/mo between terms.</b> Your courses and reviews stay put over the break, with 10 AI tutor turns a week.</p>
+      <div class="price-row">
+        <h3>Summer Vault<span>Between terms</span></h3>
+        <div class="price num">$2<small>/mo</small></div>
+        <p>Your courses and reviews stay put over the break, with 10 AI tutor turns a week.</p>
         <a class="btn" data-plan="vault" href="mailto:hello@retained.space?subject=Summer%20Vault">Start Vault</a>
       </div>
     </div>
