@@ -284,6 +284,7 @@
     .price-row .btn { grid-column: 1 / -1; justify-self: start; }
     footer { margin-top: 96px; }
   }
+  .btn-pair { display: flex; flex-wrap: wrap; gap: 10px; }
 </style>
 </head>
 <body>
@@ -417,16 +418,10 @@
         <a class="btn primary" data-plan="founding" href="https://buy.stripe.com/test_bJe14p99Jciz8MX1Ooe7m00">Get Founding</a>
       </div>
       <div class="price-row">
-        <h3>Student Pro</h3>
+        <h3>Student Pro<span>Monthly, or once per semester</span></h3>
         <div class="price num">$6.99<small>/mo</small></div>
-        <p>Up to 30 courses, a higher monthly AI allowance, and practice exams built from your past exams.</p>
-        <a class="btn" data-plan="pro" href="https://buy.stripe.com/test_9B67sN4Ttaar4wH9gQe7m01">Get Student Pro</a>
-      </div>
-      <div class="price-row">
-        <h3>Semester Pass<span>One payment per term</span></h3>
-        <div class="price num">$24<small>/term</small></div>
-        <p>A 16-week term with up to 30 courses and no weekly turn cap.</p>
-        <a class="btn" data-plan="semester" href="https://buy.stripe.com/test_9B67sN4TtdmD1kv3Wwe7m02">Get the pass</a>
+        <p>Up to 30 courses, a higher monthly AI allowance, and practice exams built from your past exams. Or pay <span class="num">$24</span> once for a 16-week semester.</p>
+        <div class="btn-pair"><a class="btn" data-plan="pro" href="https://buy.stripe.com/test_9B67sN4Ttaar4wH9gQe7m01">Monthly</a> <a class="btn" data-plan="semester" href="https://buy.stripe.com/test_9B67sN4TtdmD1kv3Wwe7m02">Semester, $24</a></div>
       </div>
       <div class="price-row">
         <h3>Summer Vault<span>Between terms</span></h3>
